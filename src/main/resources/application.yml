@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: auth-server
+
+  datasource:
+    url: jdbc:h2:mem:authserver;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+jwt:
+  issuer: auth-server
+  access-token-ttl: PT15M
+  refresh-token-ttl: P7D
+  # When both paths resolve to existing files, RSA keys are loaded from them; otherwise an
+  # ephemeral key pair is generated at startup (fine for local dev, not for real deployments).
+  private-key-path: classpath:keys/private.pem
+  public-key-path: classpath:keys/public.pem
+  kid: dev-key-1
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.example.authserver: INFO

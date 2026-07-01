@@ -1,0 +1,11 @@
+spring:
+  flyway:
+    enabled: true
+
+jwt:
+  issuer: auth-server
+  access-token-ttl: PT15M
+  refresh-token-ttl: P7D
+  private-key-path: classpath:keys/private.pem
+  public-key-path: classpath:keys/public.pem
+  kid: test-key-1
